@@ -39,7 +39,7 @@ export default function Home() {
     if (!file) return;
     setAnalyzing(true);
     setProgress(0);
-    
+
     // Simulate AI analysis progress
     const interval = setInterval(() => {
       setProgress((prev) => {
@@ -83,9 +83,9 @@ export default function Home() {
       </div>
 
       <main className="relative z-10 max-w-5xl mx-auto px-6 py-12 flex flex-col items-center">
-        
+
         {/* Header section */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -106,7 +106,7 @@ export default function Home() {
         {/* Main Content Area */}
         <AnimatePresence mode="wait">
           {!result ? (
-            <motion.div 
+            <motion.div
               key="upload-section"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -115,12 +115,12 @@ export default function Home() {
               className="w-full max-w-2xl"
             >
               {/* Upload Box */}
-              <div 
+              <div
                 className={`relative group rounded-3xl border-2 border-dashed p-10 md:p-16 text-center transition-all duration-300 backdrop-blur-sm
-                  ${isHovering 
-                    ? "border-indigo-500 bg-indigo-950/20 shadow-[0_0_40px_rgba(99,102,241,0.1)]" 
-                    : file 
-                      ? "border-indigo-500/50 bg-indigo-950/10" 
+                  ${isHovering
+                    ? "border-indigo-500 bg-indigo-950/20 shadow-[0_0_40px_rgba(99,102,241,0.1)]"
+                    : file
+                      ? "border-indigo-500/50 bg-indigo-950/10"
                       : "border-gray-800 bg-gray-900/30 hover:border-gray-700 hover:bg-gray-900/50"
                   }
                 `}
@@ -129,17 +129,17 @@ export default function Home() {
                 onDrop={handleDrop}
                 onClick={() => !file && !analyzing && fileInputRef.current.click()}
               >
-                <input 
-                  type="file" 
-                  ref={fileInputRef} 
-                  onChange={handleFileChange} 
-                  className="hidden" 
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                  className="hidden"
                   accept=".pdf,.doc,.docx"
                 />
 
                 <AnimatePresence mode="wait">
                   {!file ? (
-                    <motion.div 
+                    <motion.div
                       key="empty-state"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -156,7 +156,7 @@ export default function Home() {
                       </button>
                     </motion.div>
                   ) : (
-                    <motion.div 
+                    <motion.div
                       key="file-state"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -166,7 +166,7 @@ export default function Home() {
                       <div className="w-20 h-20 rounded-2xl bg-indigo-900/30 flex items-center justify-center mb-6 border border-indigo-500/30 shadow-[0_0_30px_rgba(99,102,241,0.15)] relative overflow-hidden">
                         <FileText size={36} className="text-indigo-400 relative z-10" />
                         {analyzing && (
-                          <motion.div 
+                          <motion.div
                             className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-500/20 to-transparent h-[200%]"
                             animate={{ y: ["-100%", "100%"] }}
                             transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
@@ -192,7 +192,7 @@ export default function Home() {
                             <span>{progress}%</span>
                           </div>
                           <div className="h-2 bg-gray-800 rounded-full overflow-hidden w-full relative">
-                            <motion.div 
+                            <motion.div
                               className="absolute top-0 left-0 h-full bg-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.5)]"
                               initial={{ width: 0 }}
                               animate={{ width: `${progress}%` }}
@@ -200,7 +200,7 @@ export default function Home() {
                           </div>
                         </div>
                       ) : (
-                        <button 
+                        <button
                           onClick={(e) => { e.stopPropagation(); startAnalysis(); }}
                           className="px-8 py-4 rounded-xl relative group overflow-hidden bg-white text-black font-semibold shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:shadow-[0_0_60px_rgba(255,255,255,0.2)] transition-all"
                         >
@@ -216,14 +216,14 @@ export default function Home() {
               </div>
             </motion.div>
           ) : (
-            <motion.div 
+            <motion.div
               key="results-section"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="w-full max-w-4xl"
             >
               <div className="grid md:grid-cols-3 gap-6">
-                
+
                 {/* Score Card */}
                 <div className="md:col-span-1 bg-gray-900/40 border border-gray-800 rounded-3xl p-8 backdrop-blur-sm flex flex-col items-center justify-center text-center relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 opacity-80"></div>
@@ -231,10 +231,10 @@ export default function Home() {
                   <div className="relative w-40 h-40 flex items-center justify-center mb-6">
                     <svg className="w-full h-full transform -rotate-90 absolute">
                       <circle cx="80" cy="80" r="70" fill="none" stroke="#1f2937" strokeWidth="12" />
-                      <motion.circle 
-                        cx="80" cy="80" r="70" 
-                        fill="none" 
-                        stroke="#6366f1" 
+                      <motion.circle
+                        cx="80" cy="80" r="70"
+                        fill="none"
+                        stroke="#6366f1"
                         strokeWidth="12"
                         strokeLinecap="round"
                         strokeDasharray="439.8"
@@ -253,7 +253,7 @@ export default function Home() {
 
                 {/* Feedback Cards */}
                 <div className="md:col-span-2 flex flex-col gap-6">
-                  
+
                   {/* Strengths */}
                   <div className="bg-gray-900/40 border border-gray-800 rounded-3xl p-8 backdrop-blur-sm">
                     <h3 className="text-white font-semibold text-lg flex items-center gap-2 mb-6">
@@ -294,7 +294,7 @@ export default function Home() {
               </div>
 
               <div className="mt-10 text-center">
-                <button 
+                <button
                   onClick={resetForm}
                   className="px-6 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-medium transition-colors inline-flex items-center gap-2"
                 >
