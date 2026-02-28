@@ -7,11 +7,10 @@ import { FileText } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
-    { name: "Create Resume", path: "/create-resume" },
+    { name: "Resume Create", path: "/resume-create" },
     { name: "Resume Score", path: "/resume-score" },
-    { name: "Resume Analysis", path: "/resume-analysis" },
-    { name: "About Us", path: "/about" },
-    { name: "Contact Us", path: "/contact" },
+    { name: "About Us", path: "/about-us" },
+    { name: "Contact Us", path: "/contact-us" },
 ];
 
 export default function NavBar() {
@@ -32,23 +31,15 @@ export default function NavBar() {
 
                         <div className="hidden md:block">
                             <div className="flex items-center space-x-1">
-                                {NAV_LINKS.map((link) => {
-                                    const isActive = pathname === link.path;
-                                    return (
-                                        <Link
-                                            key={link.path}
-                                            href={link.path}
-                                            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300
-                                                ${isActive
-                                                    ? "bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 shadow-[0_0_15px_rgba(99,102,241,0.2)]"
-                                                    : "text-gray-300 dark:text-gray-100 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"
-                                                }
-                                            `}
-                                        >
-                                            {link.name}
-                                        </Link>
-                                    );
-                                })}
+                                {NAV_LINKS.map((link) => (
+                                    <Link
+                                        key={link.path}
+                                        href={link.path}
+                                        className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-foreground hover:bg-muted"
+                                    >
+                                        {link.name}
+                                    </Link>
+                                ))}
                             </div>
                         </div>
                     </div>
